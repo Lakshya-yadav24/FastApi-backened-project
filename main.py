@@ -78,39 +78,6 @@ app.include_router(files.router)
 def home():
     return {"message": "Hello, World!"}
 
-@app.get("/about")
-def about():
-    return {
-    "name": "Sam",
-    "course": "B.Sc IT",
-    "goal": "Python Backend Developer"
-    }
-
-@app.get("/product")
-def get_products_by_category (category  :str,limit :int = 10):
-    return {
-        'category' : category,
-        'limit' : limit
-    }
-@app.get ("/search")
-def search(query : str):
-    return {"query ": query,
-            "message" : f" searching for  {query}"
-            }
-class Student (BaseModel):
-    student : str
-    course : str
-    age : int
-
-@app.post("/student")
-def create_student(student: Student):
-    return {
-        "message" : "student created succesfully ",
-        "student" : student
-        }
-def write_notification(message: str):
-    with open("notifications.txt", "a") as file:
-        file.write(message + "\n")
 
 @app.post("/send-notification")
 def send_notification(
