@@ -13,7 +13,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
-    raise RuntimeError("SECRET_KEY is missing from .env")
+    raise RuntimeError("SECRET_KEY environment variable is not set")
 
 ALGORITHM = "HS256"
 
