@@ -38,7 +38,7 @@ async def upload_file(file: UploadFile = File(...)):
             detail="Only JPEG and PNG images are allowed"
         )
 
-    contents = await file.read()
+    contents = await file.read(MAX_FILE_SIZE + 1)
 
     detected_type = validate_image(contents)
 
