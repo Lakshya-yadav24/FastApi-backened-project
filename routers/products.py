@@ -32,18 +32,6 @@ def create_products(
         raise
     return new_product
 
-@router.get("/test-error")
-def test_error():
-    raise HTTPException(
-        status_code=400,
-        detail="Something went wrong"
-    )
-
-@router.get("/test-unhandled-error")
-def test_unhandled_error():
-    raise ValueError("Something failed unexpectedly")
-
-
 @router.get("/", response_model=list[schemas.ProductResponse])
 def get_products(db: Session = Depends(get_db)):
     products = db.query(models.Product).all()
