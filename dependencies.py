@@ -57,7 +57,8 @@ def get_current_user(
 
 def get_admin_user(
     current_user: models.User = Depends(get_current_user)
-):  -> models.User:
+) -> models.User:
+
     if current_user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
