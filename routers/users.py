@@ -202,7 +202,7 @@ def login(user: schemas.UserLogin, db: Session = Depends(get_db)):
     "token_type": "bearer"
     }
 
-@router.get("/admin/all")
+@router.get("/admin/all", response_model=list[schemas.UserResponse])
 def get_all_users(
     db: Session = Depends(get_db),
     admin_user: models.User = Depends(get_admin_user)
