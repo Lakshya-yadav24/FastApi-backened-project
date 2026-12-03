@@ -1,11 +1,5 @@
-from fastapi import FastAPI,status,Depends, Request, BackgroundTasks ,HTTPException
-from pydantic import BaseModel
-from sqlalchemy.orm import Session
-from database import get_db
-from models import Product as ProductModel
-from sqlalchemy.exc import IntegrityError
-import models
-import schemas
+from fastapi import FastAPI, Request
+
 from routers import users, files, posts, products
 import time
 from fastapi.middleware.cors import CORSMiddleware
@@ -79,12 +73,5 @@ def home():
     return {"message": "Hello, World!"}
 
 
-@app.post("/send-notification")
-def send_notification(
-    message: str,
-    background_tasks: BackgroundTasks
-):
-    background_tasks.add_task(write_notification, message)
 
-    return {"message": "Notification sent successfully"}
 
